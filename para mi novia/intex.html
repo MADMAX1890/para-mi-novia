@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor</title>
+    <style>
+        :root {
+            --color-sobre: #ff85a2;
+            --color-papel: #ffffff;
+            --color-texto: #444;
+            --color-fondo: #ffe3e9;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--color-fondo);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor del sobre */
+        .envoltura {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envoltura:hover {
+            transform: scale(1.05);
+        }
+
+        .sobre {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--color-sobre);
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* La solapa del sobre */
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--color-sobre);
+            transform-origin: top;
+            transition: transform 0.4s 0.4s ease-in-out;
+        }
+
+        /* Los costados del sobre */
+        .sobre::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ffb3c1;
+            border-right: 150px solid #ffb3c1;
+            border-bottom: 100px solid #ff99ac;
+            bottom: 0;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* La carta/papel */
+        .carta {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background-color: var(--color-papel);
+            z-index: 1;
+            transition: transform 0.5s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .carta p {
+            font-size: 14px;
+            color: var(--color-texto);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .corazon {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background-color: #ff4d6d;
+            transform: translate(-50%, -50%) rotate(45deg);
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+
+        .corazon::before, .corazon::after {
+            content: "";
+            width: 30px;
+            height: 30px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .corazon::before { top: -15px; left: 0; }
+        .corazon::after { left: -15px; top: 0; }
+
+        /* Animación al abrir */
+        .envoltura.abierto .sobre::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envoltura.abierto .carta {
+            transform: translateY(-130px);
+            z-index: 3;
+            height: 250px; /* Se agranda al salir */
+        }
+
+        .envoltura.abierto .corazon {
+            opacity: 0;
+        }
+
+        /* Corazones flotantes de fondo */
+        .corazon-flotante {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: flotar 4s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envoltura" id="sobre">
+        <div class="sobre"></div>
+        <div class="carta">
+            <p><strong>Hola mi amor,</strong></p><br>
+            <p>Solo quería recordarte lo especial que eres para mí.</p>
+            <p>Gracias por estar en mi vida y por cada momento juntos.</p>
+            <p><strong>¡Te amo muchísimo! ❤️</strong></p>
+        </div>
+        <div class="corazon"></div>
+    </div>
+
+    <script>
+        const sobre = document.getElementById('sobre');
+
+        sobre.addEventListener('click', () => {
+            sobre.classList.toggle('abierto');
+            if(sobre.classList.contains('abierto')) {
+                crearLluviaCorazones();
+            }
+        });
+
+        function crearLluviaCorazones() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'corazon-flotante';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
+
